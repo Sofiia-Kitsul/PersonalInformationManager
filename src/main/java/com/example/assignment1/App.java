@@ -86,10 +86,13 @@ public class App extends Application {
         //creating the scene
         scene0 = new Scene(createContentScene0(), 420, 420);
         //set on action if add button is clicked
-        add.setOnAction(event -> {
-            //creates scene 1 and takes you there
-           scene1 = createSceneOne();
-           switchScenes(scene1);
+        add.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                //creates scene 1 and takes you there
+                scene1 = createSceneOne();
+                switchScenes(scene1);
+            }
         });
         //set on action if displayALL button is clicked
         displayAll.setOnAction(event -> {
@@ -133,15 +136,8 @@ public class App extends Application {
         scene1.getStylesheets().add(App.class.getResource("styles.css").toExternalForm());
 
 
-        //set on action if clearfields is clicked
-        clearFields.setOnAction(event -> {
-            //clears all fields
-            addName.setText("");
-            addEmail.setText("");
-            addPhone.setText("");
-            addName.requestFocus();
-
-        });
+        //clears fields
+        clearFields.setOnAction(this::handleClearFields);
         //set on action if backtoMain is clicked
         backToMain.setOnAction(event -> {
             //returns to scene0
@@ -506,7 +502,13 @@ public class App extends Application {
     }
 
 
-
+//clears fields
+private void handleClearFields(ActionEvent event) {
+    addName.setText("");
+    addEmail.setText("");
+    addPhone.setText("");
+    addName.requestFocus();
+}
 //switch scene method which changes the scenes displayed
     public void switchScenes(Scene scene){
         stage.setScene(scene);
