@@ -514,5 +514,4 @@ private void handleClearFields(ActionEvent event) {
         stage.setScene(scene);
     }
 
-
 }
